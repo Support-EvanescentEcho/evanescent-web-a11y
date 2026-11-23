@@ -1,0 +1,327 @@
+/*
+ * Evanescent Echo — web accessibility layer (WCAG 2.2 AA).
+ *
+ * Part 1 applies to every visitor (base that does not depend on the panel).
+ * Part 2 applies only when a preference is set on <html data-a11y-*>.
+ * Part 3 styles the preferences panel itself.
+ *
+ * Token contract: high contrast overrides the colour tokens the suite websites
+ * use (--background/--bg, --surface, --text-primary/--text, --primary, ...).
+ * A site with other token names must add them to the two blocks under
+ * "High contrast" or map its own names onto these.
+ */
+
+/* ---------- 1. Base for everyone ---------- */
+
+:root {
+    --a11y-focus-ink: #111111;
+    --a11y-focus-halo: #ffffff;
+}
+:root[data-theme="dark"] {
+    --a11y-focus-ink: #ffffff;
+    --a11y-focus-halo: #111111;
+}
+
+/* WCAG 2.4.7 / 2.4.13: a focus ring that contrasts with any background.
+   Dark ink + light halo (or the reverse in dark mode), drawn outside the
+   element so a filled button never hides it. */
+html :focus-visible {
+    outline: 3px solid var(--a11y-focus-ink) !important;
+    outline-offset: 2px !important;
+    box-shadow: 0 0 0 5px var(--a11y-focus-halo) !important;
+}
+
+/* Long words (e-mail addresses, URLs) wrap instead of pushing the page wider. */
+body { overflow-wrap: break-word; }
+html[data-a11y-text] body,
+html[data-a11y-spacing] body { overflow-wrap: anywhere; }
+
+/* Programmatic focus targets (skip link destination) need no ring. */
+html [tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
+
+/* WCAG 2.4.1: skip link, visible as soon as it receives focus. */
+.ee-a11y-skip {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 2147483647;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: var(--a11y-focus-ink);
+    color: var(--a11y-focus-halo) !important;
+    font: 600 1rem/1.4 system-ui, sans-serif;
+    text-decoration: underline;
+    transform: translateY(-200%);
+}
+.ee-a11y-skip:focus { transform: none; }
+
+/* WCAG 2.3.3: honour the operating system's "reduce motion". */
+@media (prefers-reduced-motion: reduce) {
+    html:not([data-a11y-motion="allow"]) *,
+    html:not([data-a11y-motion="allow"]) *::before,
+    html:not([data-a11y-motion="allow"]) *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Windows high contrast / forced colours: keep borders and focus visible. */
+@media (forced-colors: active) {
+    html :focus-visible { outline-color: Highlight !important; box-shadow: none !important; }
+    .ee-a11y-trigger, .ee-a11y-dialog { border: 2px solid CanvasText !important; }
+}
+
+/* ---------- 2. Preferences ---------- */
+
+/* Text size: the suite websites size text in rem, so this scales everything. */
+html[data-a11y-text="112"] { font-size: 112.5% !important; }
+html[data-a11y-text="125"] { font-size: 125% !important; }
+html[data-a11y-text="150"] { font-size: 150% !important; }
+html[data-a11y-text="175"] { font-size: 175% !important; }
+html[data-a11y-text="200"] { font-size: 200% !important; }
+
+/* Readable typeface (Atkinson Hyperlegible), loaded only when chosen. */
+html[data-a11y-font="readable"] body,
+html[data-a11y-font="readable"] body *:not(svg):not(svg *) {
+    font-family: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif !important;
+    font-style: normal !important;
+}
+
+/* WCAG 1.4.12 text spacing values (the page must not break with them). */
+html[data-a11y-spacing="wide"] body * {
+    line-height: 1.8 !important;
+    letter-spacing: 0.12em !important;
+    word-spacing: 0.16em !important;
+}
+html[data-a11y-spacing="wide"] body p,
+html[data-a11y-spacing="wide"] body li { margin-bottom: 1.2em !important; }
+
+/* Links always underlined, so they never depend on colour alone (1.4.1). */
+html[data-a11y-links="underline"] a {
+    text-decoration: underline !important;
+    text-decoration-thickness: 2px !important;
+    text-underline-offset: 3px !important;
+}
+
+/* Strong focus: thicker ring with a wider halo. */
+html[data-a11y-focus="strong"] :focus-visible {
+    outline-width: 4px !important;
+    outline-offset: 3px !important;
+    box-shadow: 0 0 0 9px var(--a11y-focus-halo) !important;
+}
+
+/* Reduce motion when chosen in the panel, whatever the system says. */
+html[data-a11y-motion="reduce"] *,
+html[data-a11y-motion="reduce"] *::before,
+html[data-a11y-motion="reduce"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+}
+
+/* High contrast (light). AAA ratios (>= 7:1) against the background. */
+html[data-a11y-contrast="high"]:root {
+    --background: #ffffff;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-variant: #f2f2f2;
+    --text-primary: #000000;
+    --text: #000000;
+    --text-secondary: #1f1f1f;
+    --text-muted: #1f1f1f;
+    --primary: #5a2e00;
+    --secondary: #1d4a12;
+    --tertiary: #6b0f2a;
+    --accent: #003b73;
+    --border: #000000;
+    --glow: transparent;
+    --paper-grid: transparent;
+    --card-shadow: none;
+    --a11y-focus-ink: #000000;
+    --a11y-focus-halo: #ffffff;
+}
+/* High contrast (dark). */
+html[data-a11y-contrast="high"][data-theme="dark"]:root {
+    --background: #000000;
+    --bg: #000000;
+    --surface: #000000;
+    --surface-variant: #141414;
+    --text-primary: #ffffff;
+    --text: #ffffff;
+    --text-secondary: #ededed;
+    --text-muted: #ededed;
+    --primary: #ffd27a;
+    --secondary: #b9f0a0;
+    --tertiary: #ffc2d1;
+    --accent: #a8d8ff;
+    --border: #ffffff;
+    --a11y-focus-ink: #ffffff;
+    --a11y-focus-halo: #000000;
+}
+html[data-a11y-contrast="high"] body { background-image: none !important; }
+html[data-a11y-contrast="high"] body * { text-shadow: none !important; }
+
+/* ---------- 3. Panel ---------- */
+
+.ee-a11y-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 0 14px;
+    border: 1px solid var(--border, currentColor);
+    border-radius: 24px;
+    background: var(--surface, var(--background, Canvas));
+    color: var(--text-primary, var(--text, CanvasText));
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+.ee-a11y-trigger:hover { border-color: var(--primary, currentColor); }
+.ee-a11y-trigger svg { width: 22px; height: 22px; flex: none; }
+.ee-a11y-trigger--floating {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 2147483000;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.ee-a11y-dialog {
+    width: min(480px, calc(100vw - 32px));
+    max-height: calc(100vh - 32px);
+    margin: auto; /* the sites' "* { margin: 0 }" reset would pin it to the corner */
+    padding: 0;
+    border: 1px solid var(--border, CanvasText);
+    border-radius: 16px;
+    background: var(--surface, var(--background, Canvas));
+    color: var(--text-primary, var(--text, CanvasText));
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+.ee-a11y-dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
+.ee-a11y-dialog form { padding: 24px; }
+.ee-a11y-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+.ee-a11y-dialog h2 {
+    margin: 0 0 8px;
+    font-size: 1.4rem;
+    line-height: 1.3;
+}
+.ee-a11y-intro {
+    margin: 0 0 16px;
+    color: var(--text-secondary, var(--text-muted, inherit));
+    font-size: 0.95rem;
+}
+.ee-a11y-dialog fieldset {
+    margin: 0 0 16px;
+    padding: 0;
+    border: 0;
+}
+.ee-a11y-dialog legend {
+    margin-bottom: 8px;
+    padding: 0;
+    font-weight: 600;
+}
+.ee-a11y-sizes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.ee-a11y-sizes label {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 64px;
+    min-height: 48px;
+    padding: 0 12px;
+    border: 1px solid var(--border, currentColor);
+    border-radius: 8px;
+    cursor: pointer;
+}
+.ee-a11y-sizes input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+.ee-a11y-sizes label:has(input:checked) {
+    border: 2px solid var(--text-primary, var(--text, CanvasText));
+    font-weight: 700;
+}
+.ee-a11y-sizes label:has(input:checked)::before { content: "✓\00a0"; }
+.ee-a11y-sizes label:has(input:focus-visible) {
+    outline: 3px solid var(--a11y-focus-ink);
+    outline-offset: 2px;
+}
+.ee-a11y-option {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 4px 12px;
+    align-items: start;
+    min-height: 48px;
+    padding: 8px 0;
+    border-top: 1px solid var(--border, currentColor);
+    cursor: pointer;
+}
+.ee-a11y-option input {
+    width: 22px;
+    height: 22px;
+    margin: 2px 0 0;
+    accent-color: var(--text-primary, var(--text, CanvasText));
+    cursor: pointer;
+}
+.ee-a11y-option span { font-weight: 600; }
+.ee-a11y-option small {
+    grid-column: 2;
+    color: var(--text-secondary, var(--text-muted, inherit));
+    font-size: 0.85rem;
+}
+.ee-a11y-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 16px;
+}
+.ee-a11y-btn {
+    min-height: 48px;
+    min-width: 48px;
+    padding: 0 16px;
+    border: 1px solid var(--border, currentColor);
+    border-radius: 24px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+.ee-a11y-btn--primary {
+    border-color: var(--text-primary, var(--text, CanvasText));
+    background: var(--text-primary, var(--text, CanvasText));
+    color: var(--surface, var(--background, Canvas));
+}
+.ee-a11y-close {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: 24px;
+    background: transparent;
+    color: inherit;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+}
