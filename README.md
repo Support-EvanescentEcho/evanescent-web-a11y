@@ -12,6 +12,7 @@ Every website in the Evanescent Echo ecosystem loads this layer from one place, 
 What it provides on those sites:
 
 - A base for every visitor: skip link, a two-tone focus ring visible on any background, and respect for the system's reduced-motion and forced-colours settings.
+- The visitor's light or dark theme on the page before it is drawn (saved by each site under `theme`), so moving between pages never flashes the other theme. Same-site navigation fades between pages, except when motion is reduced.
 - An "Accessibility" panel in 10 languages: text size, a readable typeface, text spacing, underlined links, high contrast, reduced motion and a stronger focus outline. Choices stay in the visitor's browser and apply across all the suite's websites; nothing is sent anywhere.
 
 ## Tech Stack

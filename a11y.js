@@ -308,6 +308,17 @@
     var prefs = load();
     apply(prefs);
 
+    // Light/dark theme before the first paint. Each site's own script sets it again
+    // after the page has loaded; until then the page would show its light colours,
+    // and every navigation flashed white in dark mode. All sites save the theme
+    // under 'theme' ('portal-theme' is the portal's older name).
+    (function () {
+        var saved = null;
+        try { saved = localStorage.getItem('theme') || localStorage.getItem('portal-theme'); } catch (e) { /* not saved */ }
+        if (saved !== 'light' && saved !== 'dark') saved = media('(prefers-color-scheme: dark)') ? 'dark' : 'light';
+        root.setAttribute('data-theme', saved);
+    })();
+
     // Mouse/touch or keyboard: a11y.css uses it to keep the focus ring for keyboard use only on <select>
     document.addEventListener('pointerdown', function () {
         root.setAttribute('data-a11y-input', 'pointer');

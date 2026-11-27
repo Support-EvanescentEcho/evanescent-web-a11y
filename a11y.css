@@ -13,6 +13,23 @@
 
 /* ---------- 1. Base for everyone ---------- */
 
+/* Browser-drawn parts (scrollbars, form controls, the canvas between pages)
+   follow the site's theme instead of staying light. */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+/* Same-site navigation fades between pages instead of swapping at once.
+   Off when motion is reduced (system setting or panel). */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) {
+    html:not([data-a11y-motion="allow"])::view-transition-group(*),
+    html:not([data-a11y-motion="allow"])::view-transition-old(*),
+    html:not([data-a11y-motion="allow"])::view-transition-new(*) { animation: none !important; }
+}
+html[data-a11y-motion="reduce"]::view-transition-group(*),
+html[data-a11y-motion="reduce"]::view-transition-old(*),
+html[data-a11y-motion="reduce"]::view-transition-new(*) { animation: none !important; }
+
 :root {
     --a11y-focus-ink: #111111;
     --a11y-focus-halo: #ffffff;
