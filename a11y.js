@@ -308,6 +308,14 @@
     var prefs = load();
     apply(prefs);
 
+    // Mouse/touch or keyboard: a11y.css uses it to keep the focus ring for keyboard use only on <select>
+    document.addEventListener('pointerdown', function () {
+        root.setAttribute('data-a11y-input', 'pointer');
+    }, true);
+    document.addEventListener('keydown', function (e) {
+        if (!e.ctrlKey && !e.metaKey && !e.altKey) root.setAttribute('data-a11y-input', 'keyboard');
+    }, true);
+
     function lang() {
         var code = (root.getAttribute('lang') || 'en').toLowerCase().slice(0, 2);
         return STRINGS[code] ? code : 'en';

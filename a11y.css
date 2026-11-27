@@ -31,6 +31,14 @@ html :focus-visible {
     box-shadow: 0 0 0 5px var(--a11y-focus-halo) !important;
 }
 
+/* Browsers mark a <select> as :focus-visible even when it was opened with the mouse, so choosing a
+   language or theme left the full ring on it. With a mouse or touch the ring is dropped there (the
+   keyboard still gets it, and so does anyone who turned on the stronger focus outline). */
+html[data-a11y-input="pointer"]:not([data-a11y-focus="strong"]) select:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
 /* Long words (e-mail addresses, URLs) wrap instead of pushing the page wider. */
 body { overflow-wrap: break-word; }
 html[data-a11y-text] body,
