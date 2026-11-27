@@ -7,7 +7,7 @@ Accessibility layer used by the official **Evanescent Echo** websites (`https://
 Every website in the Evanescent Echo ecosystem loads this layer from one place, so all of them share the same behaviour and the same visitor preferences:
 
 - **Portal Home:** `https://support-evanescentecho.github.io/`
-- **Project websites:** Hours Lived, Echoes of Them, Keepsake, Komorebi and the rest of the suite, each under `https://support-evanescentecho.github.io/<project>-web/`
+- **Project websites:** Hours Lived, Echoes of Them and the rest of the suite as each one is published, under `https://support-evanescentecho.github.io/<project>-web/`
 
 What it provides on those sites:
 
