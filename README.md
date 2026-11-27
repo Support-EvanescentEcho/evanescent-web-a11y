@@ -41,10 +41,20 @@ Add `data-a11y-slot` to the element that should hold the panel button, usually t
 
 ## Checking a site
 
-Serve `C:\Proyectos` locally so paths match production:
+Serve the folder that holds this repo and the site repos side by side, so paths match production:
 
 ```
-python -m http.server 8766 --bind 127.0.0.1 --directory C:/Proyectos
+python -m http.server 8766 --bind 127.0.0.1 --directory <folder with all the repos>
 ```
 
 Then run axe-core 4.10 in light and dark mode, with the panel's options on and off. Also check the page at 320 px wide and at 375 px with 200 % text and wide spacing, where nothing may overflow sideways. These automated checks do not replace testing by hand with a screen reader.
+
+## Focus ring and pointer input
+
+Browsers mark a `<select>` as `:focus-visible` even after it was opened with the mouse. The script records whether the last interaction was a pointer or the keyboard (`<html data-a11y-input="pointer|keyboard">`), and the stylesheet drops the ring on a `<select>` only for pointer use. Keyboard users always get it, and so does anyone who turned on the stronger focus outline.
+
+## Publishing
+
+This repo is published with GitHub Pages from `main` (root). Because every Evanescent Echo site lives under `support-evanescentecho.github.io`, the project site is served at `/evanescent-web-a11y/`, which is exactly the path the sites load.
+
+A push here changes every site at once, so check the change locally on more than one site before pushing. GitHub Pages caches files for about 10 minutes, so a change can take that long to show up.
