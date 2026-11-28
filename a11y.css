@@ -56,6 +56,10 @@ html[data-a11y-input="pointer"]:not([data-a11y-focus="strong"]) select:focus-vis
     box-shadow: none !important;
 }
 
+/* Mobile browsers flash a translucent blue box over whatever is tapped. It is not the focus ring
+   (keyboard focus keeps the ring above), so it is turned off on every site. */
+html { -webkit-tap-highlight-color: transparent; }
+
 /* Long words (e-mail addresses, URLs) wrap instead of pushing the page wider. */
 body { overflow-wrap: break-word; }
 html[data-a11y-text] body,
