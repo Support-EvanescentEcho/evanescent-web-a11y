@@ -1,0 +1,12 @@
+{
+  "name": "evanescent-web-a11y-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node run.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright-core": "1.65.2"
+  }
+}

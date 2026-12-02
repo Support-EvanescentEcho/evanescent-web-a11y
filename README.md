@@ -20,6 +20,18 @@ What it provides on those sites:
 - **Code:** Vanilla CSS3 and Vanilla JavaScript (`a11y.css`, `a11y.js`). Zero dependencies, no build step.
 - **Hosting:** GitHub Pages, served at `https://support-evanescentecho.github.io/evanescent-web-a11y/`.
 
+## Tests
+
+`tests/` checks every suite website before a push: axe-core (WCAG 2.0, 2.1 and 2.2, levels A and AA) in light, dark and high contrast, reflow at 320 and 375 px with text at 200 % and wider spacing, and the panel itself (skip link first, Esc, focus return, preferences shared across sites).
+
+```
+cd tests
+npm install
+npm test
+```
+
+It expects the websites as sibling folders (`support-evanescentecho.github.io`, `hours-lived-web`, ...) and serves them the way GitHub Pages does. It uses the installed Chrome or Edge; without one, run `npx playwright-core install chromium` first. Pending work and history: [docs/TRACKER.md](docs/TRACKER.md).
+
 ## Copyright & License
 
 **Copyright © 2026 Evanescent Echo. All rights reserved.**

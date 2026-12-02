@@ -192,6 +192,12 @@ html[data-a11y-contrast="high"][data-theme="dark"]:root {
 }
 html[data-a11y-contrast="high"] body { background-image: none !important; }
 html[data-a11y-contrast="high"] body * { text-shadow: none !important; }
+/* In high contrast every colour is near black or white, so links inside text can no longer differ from it
+   by colour alone (1.4.1): underline them. */
+html[data-a11y-contrast="high"] :is(p, li, dd, td, blockquote, figcaption) a {
+    text-decoration: underline !important;
+    text-underline-offset: 3px !important;
+}
 
 /* ---------- 3. Panel ---------- */
 
